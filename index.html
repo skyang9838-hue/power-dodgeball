@@ -99,7 +99,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[
 let S={page:"names",names:{shark:[],whale:[]},deal:{shark:[],whale:[]}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.names&&o.deal)S=o}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-let show=false,swap=null,armed=false,armT=0,spinT=0,tick=0;
+let show=true,swap=null,armed=false,armT=0,tick=0;
 
 function parse(v){return v.split(/[\s,;/·]+/).map(x=>x.trim()).filter(Boolean).slice(0,MAX)}
 // 15명이 넘으면 몸빵·거북을 뺀 카드를 더 넣는다
@@ -148,8 +148,8 @@ function bar(){
  const b=$("bar"),btn=(t,f,c)=>el("button",{onclick:f,class:c||""},t);
  if(swap){b.replaceChildren(el("span",{class:"msg",id:"msg",role:"status"},swapText()),btn("바꾸기 끝",()=>{clearInterval(tick);swap=null;board()},"main"));return}
  const all=["shark","whale"].every(t=>S.names[t].every((_,i)=>S.deal[t][i]));
- b.replaceChildren(btn("이름",()=>{S.page="names";show=false;render()}),
-  btn(armed?"정말 지우기?":"처음부터",()=>{if(!armed){armed=true;bar();armT=setTimeout(()=>{armed=false;if(S.page==="board"&&!swap)bar()},3000);return}clearTimeout(armT);armed=false;show=false;S.deal={shark:[],whale:[]};render()}),
+ b.replaceChildren(btn("이름",()=>{S.page="names";render()}),
+  btn(armed?"정말 지우기?":"처음부터",()=>{if(!armed){armed=true;bar();armT=setTimeout(()=>{armed=false;if(S.page==="board"&&!swap)bar()},3000);return}clearTimeout(armT);armed=false;S.deal={shark:[],whale:[]};render()}),
   btn(show?"숨기기":"보이기",()=>{show=!show;board()}));
  if(!all)b.append(btn("한 번에 다 뽑기",()=>{for(const t in TEAMS)S.names[t].forEach((_,i)=>{if(!S.deal[t][i])S.deal[t][i]=draw(t)});render()},"main"));
  else b.append(btn("1분 바꾸기",startSwap),btn("몸빵·거북 손!",tell,"main"));
@@ -171,10 +171,8 @@ function open(t,i,fresh){
  const face=k=>{const a=el("div",{class:"art"},icon("p-"+k));p.style.background=CARDS[k].color;return a};
  const done=()=>{const k=S.deal[t][i],c=CARDS[k];p.className="power open";const ok=el("button",{onclick:close},"외웠어요");
   p.replaceChildren(el("div",{class:"owner"},owner),el("div",{class:"top"},face(k),el("div",{class:"title"},c.n)),el("div",{class:"what"},c.what),el("div",{class:"times"},c.t),el("div",{class:"how"},...c.how.map(h=>el("p",{},h))),ok);ok.focus()};
- if(!fresh)return done();
- S.deal[t][i]=draw(t);save(); // 돌아가는 중에 새로고침해도 뽑힌 카드는 그대로
- p.classList.add("spin");const ks=Object.keys(CARDS);let n=0;
- (function step(){if(n>=14)return done();const k=ks[n%ks.length];p.replaceChildren(el("div",{class:"owner"},owner),el("div",{class:"top"},face(k)),el("div",{class:"title"},"두구두구"));n++;spinT=setTimeout(step,45+n*9)})();
+ if(fresh){S.deal[t][i]=draw(t);save()}
+ done();
 }
 function tell(){
  const list=t=>{const d=el("div",{},el("h3",{},TEAMS[t]));d.style.background=t==="shark"?"var(--shark)":"var(--whale)";let any=false;
@@ -182,8 +180,8 @@ function tell(){
  const ok=el("button",{onclick:close},"피구 시작");
  $("cover").replaceChildren(el("div",{class:"power",role:"dialog","aria-modal":"true"},el("div",{class:"what"},"손들어!"),el("div",{class:"tell"},list("shark"),list("whale")),ok));$("cover").hidden=false;ok.focus();
 }
-function close(){clearTimeout(spinT);$("cover").hidden=true;$("cover").replaceChildren();render()}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cover").hidden&&!document.querySelector(".spin"))close()});
+function close(){$("cover").hidden=true;$("cover").replaceChildren();render()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cover").hidden)close()});
 addEventListener("resize",()=>{if(S.page==="board"&&$("cover").hidden)board()});
 render();
 </script>
