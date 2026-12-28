@@ -17,44 +17,45 @@ button{border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,textarea:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
-.team{padding:18px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.team{padding:1.6vmin 1.8vmin;display:flex;flex-direction:column;gap:1.4vmin;min-width:0}
 .team.shark{background:var(--shark)}.team.whale{background:var(--whale)}
-.team-head{display:flex;align-items:center;gap:14px}
-.team-head svg{width:92px;height:52px;flex:none}
-.team-head h2{font-size:38px;font-weight:400;line-height:1}
-.team-head .left{margin-left:auto;font-size:21px;opacity:.9;white-space:nowrap}
-.team textarea{flex:1;min-height:200px;width:100%;resize:none;border:0;border-radius:14px;padding:16px;background:var(--foam);color:var(--ink);font-size:24px;line-height:1.5}
-.grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(54px,1fr);gap:9px;max-height:620px}
-.who{border-radius:13px;padding:4px 6px;font-size:25px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;overflow:hidden}
+.team-head{display:flex;align-items:center;gap:12px}
+.team-head svg{width:clamp(44px,10vw,130px);height:clamp(26px,5.7vw,74px);flex:none}
+.team-head h2{font-size:clamp(27px,5vw,68px);font-weight:400;line-height:1;white-space:nowrap}
+.team-head .left{margin-left:auto;font-size:clamp(20px,3.2vw,42px);white-space:nowrap}
+.team textarea{flex:1;min-height:200px;width:100%;resize:none;border:0;border-radius:16px;padding:16px;background:var(--foam);color:var(--ink);font-size:clamp(24px,3.6vw,46px);line-height:1.35}
+.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(58px,1fr);gap:1vmin;max-height:900px}
+.who{container-type:size;border-radius:16px;padding:0;min-width:0;overflow:hidden;position:relative}
 .shark .who{background:var(--shark2)}.whale .who{background:var(--whale2)}
-.who span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.who small{font-size:20px;opacity:.95}
+.who .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.08;white-space:nowrap}
+.who .nm{font-size:min(calc(92cqw / var(--len)),62cqh)}
+.who.two .nm{font-size:min(calc(86cqw / var(--len)),36cqh)}
+.who .cd{font-size:min(29cqw,46cqh)}
 .who.done{background:var(--foam);color:var(--ink)}
-.who.pick{background:var(--sun);color:var(--ink)}
-.bar{background:var(--ink);padding:11px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.bar h1{font-size:24px;font-weight:400;margin-right:auto}
-.bar button{background:#33475a;border-radius:11px;padding:11px 17px;font-size:20px;white-space:nowrap}
+.who.done.two{color:#fff}
+.who.pick{outline:7px solid var(--sun);outline-offset:-7px;background:var(--sun);color:var(--ink)}
+.bar{background:var(--ink);padding:1.3vmin 1.6vmin;display:flex;gap:1.2vmin;align-items:center;flex-wrap:wrap}
+.bar button{flex:1 1 auto;background:#33475a;border-radius:14px;padding:.55em .5em;font-size:clamp(21px,3vw,40px);line-height:1.1;white-space:nowrap}
 .bar button.main{background:var(--sun);color:var(--ink)}
-.bar .msg{font-size:21px;color:var(--sun)}
-.cover{position:fixed;inset:0;background:rgba(10,20,30,.86);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
-.power{width:min(560px,100%);max-height:100%;overflow:auto;border-radius:26px;background:var(--foam);color:var(--ink);text-align:center;padding:22px 26px 24px}
-.power .owner{font-size:27px}
-.power .art{width:150px;height:150px;margin:10px auto 4px;border-radius:50%;display:grid;place-items:center}
-.power .art svg{width:98px;height:98px;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.power .title{font-size:62px;line-height:1.15}
-.power .times{font-size:21px;display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 16px}
-.power .what{font-size:28px;margin:14px 0 6px;line-height:1.3}
-.power .how{font-size:21px;line-height:1.4;color:#43566a}
-.power button{margin-top:18px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 38px;font-size:25px}
-.power.spin .title{color:#7d8d9c}
-.power.open .art{animation:pop .35s ease-out}
-@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-.tell{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;text-align:left}
-.tell div{border-radius:16px;padding:14px 18px;color:#fff;font-size:26px;line-height:1.5}
-.tell h3{font-size:22px;font-weight:400;opacity:.85}
-@media (max-height:700px) and (min-width:700px){.team{padding:12px 18px;gap:9px}.team-head svg{width:74px;height:42px}.team-head h2{font-size:32px}.power .art{width:112px;height:112px}.power .art svg{width:74px;height:74px}.power .title{font-size:52px}.bar{padding:8px 16px}}
-@media (max-width:699px){.team{padding:12px 9px}.team-head{gap:7px;flex-wrap:wrap}.team-head svg{width:52px;height:30px}.team-head h2{font-size:25px}.team-head .left{margin-left:0;font-size:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:minmax(54px,auto)}.who{font-size:19px}.who small{font-size:14px}.team textarea{font-size:19px;padding:10px}.bar{position:sticky;bottom:0;padding:9px;gap:7px}.bar h1{display:none}.bar button{font-size:17px;padding:10px 12px}.power .title{font-size:48px}.tell div{font-size:21px;padding:10px 12px}}
-@media (prefers-reduced-motion:reduce){.power.open .art{animation:none}}
+.bar .msg{font-size:clamp(23px,3.5vw,46px);color:var(--sun);flex:2 1 auto}
+.bar .msg:empty{display:none}
+.cover{position:fixed;inset:0;background:rgba(10,20,30,.9);display:flex;z-index:5}
+.power{flex:1;overflow:auto;color:#fff;text-align:center;padding:2vmin 3vmin;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.5vmin;line-height:1.12}
+.power .owner{font-size:7.5vmin}
+.power .top{display:flex;align-items:center;justify-content:center;gap:4vmin}
+.power .art svg{display:block;width:26vmin;height:26vmin;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.power .title{font-size:24vmin;line-height:1;white-space:nowrap}
+.power .what{font-size:9.5vmin}
+.power .how{font-size:6.3vmin}
+.power .times{font-size:6vmin;background:#fff;color:var(--ink);border-radius:99px;padding:.12em .7em}
+.power button{margin-top:1vmin;background:var(--ink);color:#fff;border-radius:3vmin;padding:.35em 1.6em;font-size:7vmin}
+.power.open .top{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.tell{display:grid;grid-template-columns:1fr 1fr;gap:3vmin;width:100%}
+.tell div{border-radius:3vmin;padding:3vmin;font-size:7vmin;line-height:1.3}
+.tell h3{font-size:6vmin;font-weight:400;color:var(--sun)}
+@media (max-width:699px){.team-head{gap:6px;flex-wrap:wrap}.team-head .left{margin-left:0}.bar{position:sticky;bottom:0}.power .title{font-size:21vmin}}
+@media (prefers-reduced-motion:reduce){.power.open .top{animation:none}}
 </style>
 </head>
 <body>
@@ -79,14 +80,14 @@ main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
 "use strict";
 // 카드 한 벌(팀마다 한 벌): 초능력 강당피구 역할카드와 같은 장수
 const CARDS={
- body:{n:"몸빵",c:2,t:"계속 쓸 수 있음",color:"#d9480f",what:"공에 맞아도 아웃되지 않아요",how:"공은 던질 수 없어요. 막은 공은 친구에게 주기. 혼자 남으면 능력이 사라져요."},
- turtle:{n:"거북",c:1,t:"계속 쓸 수 있음",color:"#2b8a3e",what:"등에 맞으면 아웃되지 않아요",how:"시작 전에 거북이라고 알리기. 공은 던질 수 있어요."},
- ice:{n:"얼음",c:2,t:"한 번",color:"#1098ad",what:"상대편이 10초간 못 움직여요",how:"공을 잡았을 때 손들고 “얼음!” 외치기. 아웃돼도 쓸 수 있어요. 살살 던지기."},
- rush:{n:"돌격",c:2,t:"한 번",color:"#e67700",what:"10초간 상대편에 들어가 공을 던져요",how:"공을 잡았을 때 손들고 “돌격!” 외치기. 선생님이 “시작” 하면 출발. 아웃돼도 쓸 수 있어요."},
- zombie:{n:"좀비",c:2,t:"한 번",color:"#5c7c2f",what:"상대 공격 1명을 끌어당겨 아웃시켜요",how:"아웃될 때 선생님께 알리고 수비로 가서 기회 노리기. 다치지 않게 살살."},
- angel:{n:"천사",c:2,t:"한 번",color:"#7048e8",what:"아웃된 친구 1명을 살려요",how:"우리 편이 공격할 때 “천사!” 외치기. 아웃돼도 쓸 수 있어요. 한 번 살아난 친구는 또 못 살려요."},
- phoenix:{n:"불사조",c:2,t:"한 번",color:"#e03131",what:"목숨이 2개예요",how:"아웃된 즉시 손들고 살아나기."},
- mirror:{n:"반사",c:2,t:"한 번",color:"#c2255c",what:"나를 맞힌 사람이 대신 아웃돼요",how:"맞은 즉시 손들고 “반사!” 외치기."}
+ body:{n:"몸빵",c:2,t:"계속 쓰기",color:"#c2410c",what:"맞아도 아웃 안 돼!",how:["공은 못 던져요. 친구에게 주기","혼자 남으면 능력 끝"]},
+ turtle:{n:"거북",c:1,t:"계속 쓰기",color:"#237a35",what:"등에 맞으면 괜찮아!",how:["시작 전에 거북이라고 알리기"]},
+ ice:{n:"얼음",c:2,t:"딱 1번",color:"#0b7285",what:"상대편 10초 동안 얼음!",how:["공 잡고 손들고 “얼음!”","아웃돼도 쓸 수 있어요"]},
+ rush:{n:"돌격",c:2,t:"딱 1번",color:"#a85400",what:"10초 동안 쳐들어가기!",how:["공 잡고 손들고 “돌격!”","아웃돼도 쓸 수 있어요"]},
+ zombie:{n:"좀비",c:2,t:"딱 1번",color:"#4d6b24",what:"상대 1명 끌어당겨 아웃!",how:["아웃되면 말하고 수비로 가기","다치지 않게 살살"]},
+ angel:{n:"천사",c:2,t:"딱 1번",color:"#6741d9",what:"아웃된 친구 1명 살리기!",how:["우리 편 공격 때 “천사!”","살아났던 친구는 안 돼요"]},
+ phoenix:{n:"불사조",c:2,t:"딱 1번",color:"#d02525",what:"목숨이 2개!",how:["아웃되면 바로 손들기"]},
+ mirror:{n:"반사",c:2,t:"딱 1번",color:"#b51f54",what:"맞힌 사람이 대신 아웃!",how:["맞자마자 손들고 “반사!”"]}
 };
 const TEAMS={shark:"상어팀",whale:"고래팀"}, KEY="power-dodgeball-v1", MAX=30;
 const $=id=>document.getElementById(id);
@@ -125,34 +126,35 @@ function names(){
   ta.value=S.names[t].join("\n");
   m.append(el("section",{class:"team "+t},head(t,cnt),ta));
  }
- $("bar").replaceChildren(el("h1",{},"초능력 피구 카드 뽑기"),el("span",{class:"msg",id:"msg",role:"status"}),
-  el("button",{onclick:()=>{const a=shuffle([...S.names.shark,...S.names.whale]),h=Math.ceil(a.length/2);S.names={shark:a.slice(0,h),whale:a.slice(h)};S.deal={shark:[],whale:[]};render()}},"팀 섞어 나누기"),
-  el("button",{class:"main",onclick:()=>{if(!S.names.shark.length||!S.names.whale.length){$("msg").textContent="두 팀 이름을 넣어 주세요";return}S.page="board";render()}},"카드 뽑으러 가기"));
+ $("bar").replaceChildren(el("span",{class:"msg",id:"msg",role:"status"}),
+  el("button",{onclick:()=>{const a=shuffle([...S.names.shark,...S.names.whale]),h=Math.ceil(a.length/2);S.names={shark:a.slice(0,h),whale:a.slice(h)};S.deal={shark:[],whale:[]};render()}},"팀 섞기"),
+  el("button",{class:"main",onclick:()=>{if(!S.names.shark.length||!S.names.whale.length){$("msg").textContent="두 팀 이름 넣기!";return}S.page="board";render()}},"카드 뽑기"));
 }
 
 function board(){
  const m=$("main");m.replaceChildren();
  for(const t in TEAMS){
-  const g=el("div",{class:"grid"}),d=S.deal[t],left=S.names[t].filter((_,i)=>!d[i]).length;
+  const g=el("div",{class:"grid",style:"--cols:"+(S.names[t].length>10&&innerWidth>innerHeight?3:2)}),d=S.deal[t],left=S.names[t].filter((_,i)=>!d[i]).length;
   S.names[t].forEach((n,i)=>{
    const c=d[i],picked=swap&&swap.pick&&swap.pick.t===t&&swap.pick.i===i;
-   g.append(el("button",{class:"who"+(c?" done":"")+(picked?" pick":""),onclick:()=>tap(t,i)},el("span",{},n),el("small",{},c?(show?CARDS[c].n:"뽑았어요"):"뽑기")));
+   const two=c&&show,b=el("button",{class:"who"+(c?" done":"")+(two?" two":"")+(picked?" pick":""),onclick:()=>tap(t,i)},el("span",{class:"in"},el("span",{class:"nm"},n+(c&&!show?" ✓":"")),two?el("span",{class:"cd"},CARDS[c].n):""));
+   b.style.setProperty("--len",Math.max(3,[...n].length+(c&&!show?1.1:0)));if(two&&!picked)b.style.background=CARDS[c].color;g.append(b);
   });
-  m.append(el("section",{class:"team "+t},head(t,el("span",{class:"left"},left?left+"명 남음":"다 뽑음")),g));
+  m.append(el("section",{class:"team "+t},head(t,el("span",{class:"left"},left?left+"명 남음":"완료!")),g));
  }
  bar();
 }
 function bar(){
  const b=$("bar"),btn=(t,f,c)=>el("button",{onclick:f,class:c||""},t);
- if(swap){b.replaceChildren(el("h1",{},"카드 바꾸기"),el("span",{class:"msg",id:"msg",role:"status"},swapText()),btn("바꾸기 끝",()=>{clearInterval(tick);swap=null;board()},"main"));return}
+ if(swap){b.replaceChildren(el("span",{class:"msg",id:"msg",role:"status"},swapText()),btn("바꾸기 끝",()=>{clearInterval(tick);swap=null;board()},"main"));return}
  const all=["shark","whale"].every(t=>S.names[t].every((_,i)=>S.deal[t][i]));
- b.replaceChildren(el("h1",{},all?"다 뽑았어요":"이름을 눌러 뽑기"),btn("이름 고치기",()=>{S.page="names";show=false;render()}),
-  btn(armed?"한 번 더 누르면 지워요":"처음부터",()=>{if(!armed){armed=true;bar();armT=setTimeout(()=>{armed=false;if(S.page==="board"&&!swap)bar()},3000);return}clearTimeout(armT);armed=false;show=false;S.deal={shark:[],whale:[]};render()}),
-  btn(show?"카드 숨기기":"카드 보이기",()=>{show=!show;board()}));
- if(!all)b.append(btn("남은 사람 한 번에 뽑기",()=>{for(const t in TEAMS)S.names[t].forEach((_,i)=>{if(!S.deal[t][i])S.deal[t][i]=draw(t)});render()},"main"));
- else b.append(btn("1분 바꾸기",startSwap),btn("몸빵·거북 밝히기",tell,"main"));
+ b.replaceChildren(btn("이름",()=>{S.page="names";show=false;render()}),
+  btn(armed?"정말 지우기?":"처음부터",()=>{if(!armed){armed=true;bar();armT=setTimeout(()=>{armed=false;if(S.page==="board"&&!swap)bar()},3000);return}clearTimeout(armT);armed=false;show=false;S.deal={shark:[],whale:[]};render()}),
+  btn(show?"숨기기":"보이기",()=>{show=!show;board()}));
+ if(!all)b.append(btn("한 번에 다 뽑기",()=>{for(const t in TEAMS)S.names[t].forEach((_,i)=>{if(!S.deal[t][i])S.deal[t][i]=draw(t)});render()},"main"));
+ else b.append(btn("1분 바꾸기",startSwap),btn("몸빵·거북 손!",tell,"main"));
 }
-function swapText(){return (swap.sec>0?swap.sec+"초":"시간 끝!")+" · "+(swap.note||"같은 팀 두 명을 차례로 누르기")}
+function swapText(){return (swap.sec>0?swap.sec+"초":"시간 끝!")+" · "+(swap.note||"같은 팀 두 명 누르기")}
 function startSwap(){swap={sec:60,pick:null,note:""};clearInterval(tick);tick=setInterval(()=>{if(swap.sec>0)swap.sec--;const m=$("msg");if(m)m.textContent=swapText();if(!swap.sec)clearInterval(tick)},1000);board()}
 function tap(t,i){
  if(!swap)return S.deal[t][i]?open(t,i,false):open(t,i,true);
@@ -164,24 +166,25 @@ function tap(t,i){
  board();
 }
 function open(t,i,fresh){
- const owner=TEAMS[t]+" "+S.names[t][i],p=el("div",{class:"power",role:"dialog","aria-modal":"true"});
+ const owner=S.names[t][i],p=el("div",{class:"power",role:"dialog","aria-modal":"true"});
  $("cover").replaceChildren(p);$("cover").hidden=false;
- const face=k=>{const a=el("div",{class:"art"},icon("p-"+k));a.style.background=CARDS[k].color;return a};
+ const face=k=>{const a=el("div",{class:"art"},icon("p-"+k));p.style.background=CARDS[k].color;return a};
  const done=()=>{const k=S.deal[t][i],c=CARDS[k];p.className="power open";const ok=el("button",{onclick:close},"외웠어요");
-  p.replaceChildren(el("div",{class:"owner"},owner),face(k),el("div",{class:"title"},c.n),el("div",{class:"times"},c.t),el("div",{class:"what"},c.what),el("div",{class:"how"},c.how),ok);ok.focus()};
+  p.replaceChildren(el("div",{class:"owner"},owner),el("div",{class:"top"},face(k),el("div",{class:"title"},c.n)),el("div",{class:"what"},c.what),el("div",{class:"times"},c.t),el("div",{class:"how"},...c.how.map(h=>el("p",{},h))),ok);ok.focus()};
  if(!fresh)return done();
  S.deal[t][i]=draw(t);save(); // 돌아가는 중에 새로고침해도 뽑힌 카드는 그대로
  p.classList.add("spin");const ks=Object.keys(CARDS);let n=0;
- (function step(){if(n>=14)return done();const k=ks[n%ks.length];p.replaceChildren(el("div",{class:"owner"},owner),face(k),el("div",{class:"title"},"두구두구"));n++;spinT=setTimeout(step,45+n*9)})();
+ (function step(){if(n>=14)return done();const k=ks[n%ks.length];p.replaceChildren(el("div",{class:"owner"},owner),el("div",{class:"top"},face(k)),el("div",{class:"title"},"두구두구"));n++;spinT=setTimeout(step,45+n*9)})();
 }
 function tell(){
  const list=t=>{const d=el("div",{},el("h3",{},TEAMS[t]));d.style.background=t==="shark"?"var(--shark)":"var(--whale)";let any=false;
   for(const k of ["body","turtle"])S.names[t].forEach((n,i)=>{if(S.deal[t][i]===k){any=true;d.append(el("p",{},CARDS[k].n+" "+n))}});if(!any)d.append(el("p",{},"없음"));return d};
  const ok=el("button",{onclick:close},"피구 시작");
- $("cover").replaceChildren(el("div",{class:"power",role:"dialog","aria-modal":"true"},el("div",{class:"what"},"손들어 주세요!"),el("div",{class:"tell"},list("shark"),list("whale")),ok));$("cover").hidden=false;ok.focus();
+ $("cover").replaceChildren(el("div",{class:"power",role:"dialog","aria-modal":"true"},el("div",{class:"what"},"손들어!"),el("div",{class:"tell"},list("shark"),list("whale")),ok));$("cover").hidden=false;ok.focus();
 }
 function close(){clearTimeout(spinT);$("cover").hidden=true;$("cover").replaceChildren();render()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cover").hidden&&!document.querySelector(".spin"))close()});
+addEventListener("resize",()=>{if(S.page==="board"&&$("cover").hidden)board()});
 render();
 </script>
 </body>
