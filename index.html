@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초능력 피구 카드 뽑기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--shark:#26394d;--shark2:#34506b;--whale:#1769c7;--whale2:#2f86e6;--sun:#ffd23f;--ink:#17222e;--foam:#f4fafc}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Jua,"NanumSquare","Malgun Gothic",sans-serif;color:#fff;background:var(--shark);display:flex;flex-direction:column;min-height:100dvh;word-break:keep-all}
+button,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.team{padding:18px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.team.shark{background:var(--shark)}.team.whale{background:var(--whale)}
+.team-head{display:flex;align-items:center;gap:14px}
+.team-head svg{width:92px;height:52px;flex:none}
+.team-head h2{font-size:38px;font-weight:400;line-height:1}
+.team-head .left{margin-left:auto;font-size:21px;opacity:.9;white-space:nowrap}
+.team textarea{flex:1;min-height:200px;width:100%;resize:none;border:0;border-radius:14px;padding:16px;background:var(--foam);color:var(--ink);font-size:24px;line-height:1.5}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(54px,1fr);gap:9px;max-height:620px}
+.who{border-radius:13px;padding:4px 6px;font-size:25px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;overflow:hidden}
+.shark .who{background:var(--shark2)}.whale .who{background:var(--whale2)}
+.who span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{font-size:20px;opacity:.95}
+.who.done{background:var(--foam);color:var(--ink)}
+.who.pick{background:var(--sun);color:var(--ink)}
+.bar{background:var(--ink);padding:11px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{font-size:24px;font-weight:400;margin-right:auto}
+.bar button{background:#33475a;border-radius:11px;padding:11px 17px;font-size:20px;white-space:nowrap}
+.bar button.main{background:var(--sun);color:var(--ink)}
+.bar .msg{font-size:21px;color:var(--sun)}
+.cover{position:fixed;inset:0;background:rgba(10,20,30,.86);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.power{width:min(560px,100%);max-height:100%;overflow:auto;border-radius:26px;background:var(--foam);color:var(--ink);text-align:center;padding:22px 26px 24px}
+.power .owner{font-size:27px}
+.power .art{width:150px;height:150px;margin:10px auto 4px;border-radius:50%;display:grid;place-items:center}
+.power .art svg{width:98px;height:98px;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.power .title{font-size:62px;line-height:1.15}
+.power .times{font-size:21px;display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 16px}
+.power .what{font-size:28px;margin:14px 0 6px;line-height:1.3}
+.power .how{font-size:21px;line-height:1.4;color:#43566a}
+.power button{margin-top:18px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 38px;font-size:25px}
+.power.spin .title{color:#7d8d9c}
+.power.open .art{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tell{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;text-align:left}
+.tell div{border-radius:16px;padding:14px 18px;color:#fff;font-size:26px;line-height:1.5}
+.tell h3{font-size:22px;font-weight:400;opacity:.85}
+@media (max-height:700px) and (min-width:700px){.team{padding:12px 18px;gap:9px}.team-head svg{width:74px;height:42px}.team-head h2{font-size:32px}.power .art{width:112px;height:112px}.power .art svg{width:74px;height:74px}.power .title{font-size:52px}.bar{padding:8px 16px}}
+@media (max-width:699px){.team{padding:12px 9px}.team-head{gap:7px;flex-wrap:wrap}.team-head svg{width:52px;height:30px}.team-head h2{font-size:25px}.team-head .left{margin-left:0;font-size:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:minmax(54px,auto)}.who{font-size:19px}.who small{font-size:14px}.team textarea{font-size:19px;padding:10px}.bar{position:sticky;bottom:0;padding:9px;gap:7px}.bar h1{display:none}.bar button{font-size:17px;padding:10px 12px}.power .title{font-size:48px}.tell div{font-size:21px;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.power.open .art{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-shark" viewBox="0 0 92 52"><path fill="#b9cbd9" d="M3 30C16 17 33 14 43 15L53 2l5 15c10 2 17 6 21 9l11-11-4 16 5 13-14-9C66 43 48 46 34 44l-9 7 1-9C16 40 8 36 3 30z"/><path fill="#fff" d="M8 34c14 5 34 6 52 3-14 7-36 8-52-3z"/><circle cx="20" cy="26" r="2.6" fill="#17222e"/><path d="M34 23v9M39 23v9M44 23v9" stroke="#26394d" stroke-width="2"/></symbol>
+<symbol id="i-whale" viewBox="0 0 92 52"><path fill="#cfe8ff" d="M4 31C4 17 18 11 33 12c17 1 27 12 41 13 2-5 0-10-4-14 6-1 10 2 11 6 2-4 6-6 10-4-1 10-6 16-11 21-9 11-27 16-45 15C16 48 4 43 4 31z"/><path fill="#fff" d="M5 36c13 5 30 5 43 0-4 9-14 12-23 12C15 47 7 43 5 36z"/><circle cx="19" cy="28" r="2.6" fill="#17222e"/><path d="M29 9c0-4-3-6-6-6M29 9c0-4 3-6 6-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p-body" viewBox="0 0 100 100"><path fill="#fff" stroke="none" d="M50 8l36 12v26c0 24-15 38-36 46C29 84 14 70 14 46V20z"/><path d="M34 49l12 12 21-23" stroke="#d9480f" stroke-width="9"/></symbol>
+<symbol id="p-turtle" viewBox="0 0 100 100"><path fill="#fff" stroke="none" d="M12 62a38 38 0 0 1 76 0z"/><path d="M36 62l6-20h16l6 20M42 42l-8-11M58 42l8-11" stroke="#2b8a3e" stroke-width="5"/><path d="M20 73h12M68 73h12" stroke-width="12"/></symbol>
+<symbol id="p-ice" viewBox="0 0 100 100"><path d="M50 10v80M15 30l70 40M85 30L15 70M39 17l11 10 11-10M39 83l11-10 11 10M18 46l13-7-1-14M82 46l-13-7 1-14M18 54l13 7-1 14M82 54l-13 7 1 14"/></symbol>
+<symbol id="p-rush" viewBox="0 0 100 100"><path fill="#fff" stroke="none" d="M58 6L20 56h24l-6 38 42-54H54z"/></symbol>
+<symbol id="p-zombie" viewBox="0 0 100 100"><path d="M32 90V68L20 52M32 60V26M46 54V14M60 54V18M74 60V30M74 58c0 16-6 18-6 32" stroke-width="11"/><path d="M36 64h32v24H36z" fill="#fff" stroke-width="8"/></symbol>
+<symbol id="p-angel" viewBox="0 0 100 100"><ellipse cx="50" cy="16" rx="19" ry="6" stroke-width="6"/><path fill="#fff" stroke="none" d="M46 40C36 28 18 26 6 32c2 12 8 18 16 20-4 0-7 0-9-1 3 10 10 15 18 15 2 9 9 14 15 14zM54 40c10-12 28-14 40-8-2 12-8 18-16 20 4 0 7 0 9-1-3 10-10 15-18 15-2 9-9 14-15 14z"/></symbol>
+<symbol id="p-phoenix" viewBox="0 0 100 100"><path fill="#fff" stroke="none" d="M52 6c4 18 30 28 30 54 0 20-14 32-32 32S18 80 18 62c0-14 8-22 13-32 3 8 6 11 10 13 6-10 11-20 11-37z"/><path fill="#e03131" stroke="none" d="M51 54c3 9 13 12 13 23 0 8-6 13-14 13s-14-5-14-13c0-9 11-12 15-23z"/></symbol>
+<symbol id="p-mirror" viewBox="0 0 100 100"><path d="M78 12v76" stroke-width="10"/><path d="M16 22l52 28-46 26M22 76l5-17M22 76l18 3"/></symbol>
+</svg>
+
+<main id="main"></main>
+<footer class="bar" id="bar"></footer>
+<div class="cover" id="cover" hidden></div>
+
+<script>
+"use strict";
+// 카드 한 벌(팀마다 한 벌): 초능력 강당피구 역할카드와 같은 장수
+const CARDS={
+ body:{n:"몸빵",c:2,t:"계속 쓸 수 있음",color:"#d9480f",what:"공에 맞아도 아웃되지 않아요",how:"공은 던질 수 없어요. 막은 공은 친구에게 주기. 혼자 남으면 능력이 사라져요."},
+ turtle:{n:"거북",c:1,t:"계속 쓸 수 있음",color:"#2b8a3e",what:"등에 맞으면 아웃되지 않아요",how:"시작 전에 거북이라고 알리기. 공은 던질 수 있어요."},
+ ice:{n:"얼음",c:2,t:"한 번",color:"#1098ad",what:"상대편이 10초간 못 움직여요",how:"공을 잡았을 때 손들고 “얼음!” 외치기. 아웃돼도 쓸 수 있어요. 살살 던지기."},
+ rush:{n:"돌격",c:2,t:"한 번",color:"#e67700",what:"10초간 상대편에 들어가 공을 던져요",how:"공을 잡았을 때 손들고 “돌격!” 외치기. 선생님이 “시작” 하면 출발. 아웃돼도 쓸 수 있어요."},
+ zombie:{n:"좀비",c:2,t:"한 번",color:"#5c7c2f",what:"상대 공격 1명을 끌어당겨 아웃시켜요",how:"아웃될 때 선생님께 알리고 수비로 가서 기회 노리기. 다치지 않게 살살."},
+ angel:{n:"천사",c:2,t:"한 번",color:"#7048e8",what:"아웃된 친구 1명을 살려요",how:"우리 편이 공격할 때 “천사!” 외치기. 아웃돼도 쓸 수 있어요. 한 번 살아난 친구는 또 못 살려요."},
+ phoenix:{n:"불사조",c:2,t:"한 번",color:"#e03131",what:"목숨이 2개예요",how:"아웃된 즉시 손들고 살아나기."},
+ mirror:{n:"반사",c:2,t:"한 번",color:"#c2255c",what:"나를 맞힌 사람이 대신 아웃돼요",how:"맞은 즉시 손들고 “반사!” 외치기."}
+};
+const TEAMS={shark:"상어팀",whale:"고래팀"}, KEY="power-dodgeball-v1", MAX=30;
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){if(k==="class")e.className=props[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}e.append(...kids);return e}
+function icon(id){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#"+id);s.setAttribute("aria-hidden","true");s.append(u);return s}
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let S={page:"names",names:{shark:[],whale:[]},deal:{shark:[],whale:[]}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.names&&o.deal)S=o}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let show=false,swap=null,armed=false,armT=0,spinT=0,tick=0;
+
+function parse(v){return v.split(/[\s,;/·]+/).map(x=>x.trim()).filter(Boolean).slice(0,MAX)}
+// 15명이 넘으면 몸빵·거북을 뺀 카드를 더 넣는다
+function rest(team){
+ const full=[],extra=[];for(const k in CARDS)for(let i=0;i<CARDS[k].c;i++){full.push(k);if(k!=="body"&&k!=="turtle")extra.push(k)}
+ while(full.length<S.names[team].length)full.push(...extra);
+ for(const k of S.deal[team])if(k){const i=full.indexOf(k);if(i>=0)full.splice(i,1)}
+ return full;
+}
+// 남은 한 벌(15장)을 다 쓴 뒤에만 더한 카드를 쓴다
+function draw(team){
+ const r=rest(team),used=S.deal[team].filter(Boolean).length,base=Math.max(0,15-used);
+ return r[rnd(base?Math.min(base,r.length):r.length)];
+}
+
+function render(){S.page==="names"?names():board();save()}
+function head(team,right){return el("div",{class:"team-head"},icon("i-"+team),el("h2",{},TEAMS[team]),right||"")}
+
+function names(){
+ const m=$("main");m.replaceChildren();
+ for(const t in TEAMS){
+  const cnt=el("span",{class:"left"},S.names[t].length+"명");
+  const ta=el("textarea",{id:"n-"+t,"aria-label":TEAMS[t]+" 이름",placeholder:"이름을 넣어 주세요\n(줄바꿈이나 띄어쓰기로 나누기)",spellcheck:"false",oninput:()=>{const n=parse(ta.value);if(n.join("\n")!==S.names[t].join("\n")){S.names[t]=n;S.deal={shark:[],whale:[]}}cnt.textContent=n.length+"명";$("msg").textContent="";save()}});
+  ta.value=S.names[t].join("\n");
+  m.append(el("section",{class:"team "+t},head(t,cnt),ta));
+ }
+ $("bar").replaceChildren(el("h1",{},"초능력 피구 카드 뽑기"),el("span",{class:"msg",id:"msg",role:"status"}),
+  el("button",{onclick:()=>{const a=shuffle([...S.names.shark,...S.names.whale]),h=Math.ceil(a.length/2);S.names={shark:a.slice(0,h),whale:a.slice(h)};S.deal={shark:[],whale:[]};render()}},"팀 섞어 나누기"),
+  el("button",{class:"main",onclick:()=>{if(!S.names.shark.length||!S.names.whale.length){$("msg").textContent="두 팀 이름을 넣어 주세요";return}S.page="board";render()}},"카드 뽑으러 가기"));
+}
+
+function board(){
+ const m=$("main");m.replaceChildren();
+ for(const t in TEAMS){
+  const g=el("div",{class:"grid"}),d=S.deal[t],left=S.names[t].filter((_,i)=>!d[i]).length;
+  S.names[t].forEach((n,i)=>{
+   const c=d[i],picked=swap&&swap.pick&&swap.pick.t===t&&swap.pick.i===i;
+   g.append(el("button",{class:"who"+(c?" done":"")+(picked?" pick":""),onclick:()=>tap(t,i)},el("span",{},n),el("small",{},c?(show?CARDS[c].n:"뽑았어요"):"뽑기")));
+  });
+  m.append(el("section",{class:"team "+t},head(t,el("span",{class:"left"},left?left+"명 남음":"다 뽑음")),g));
+ }
+ bar();
+}
+function bar(){
+ const b=$("bar"),btn=(t,f,c)=>el("button",{onclick:f,class:c||""},t);
+ if(swap){b.replaceChildren(el("h1",{},"카드 바꾸기"),el("span",{class:"msg",id:"msg",role:"status"},swapText()),btn("바꾸기 끝",()=>{clearInterval(tick);swap=null;board()},"main"));return}
+ const all=["shark","whale"].every(t=>S.names[t].every((_,i)=>S.deal[t][i]));
+ b.replaceChildren(el("h1",{},all?"다 뽑았어요":"이름을 눌러 뽑기"),btn("이름 고치기",()=>{S.page="names";show=false;render()}),
+  btn(armed?"한 번 더 누르면 지워요":"처음부터",()=>{if(!armed){armed=true;bar();armT=setTimeout(()=>{armed=false;if(S.page==="board"&&!swap)bar()},3000);return}clearTimeout(armT);armed=false;show=false;S.deal={shark:[],whale:[]};render()}),
+  btn(show?"카드 숨기기":"카드 보이기",()=>{show=!show;board()}));
+ if(!all)b.append(btn("남은 사람 한 번에 뽑기",()=>{for(const t in TEAMS)S.names[t].forEach((_,i)=>{if(!S.deal[t][i])S.deal[t][i]=draw(t)});render()},"main"));
+ else b.append(btn("1분 바꾸기",startSwap),btn("몸빵·거북 밝히기",tell,"main"));
+}
+function swapText(){return (swap.sec>0?swap.sec+"초":"시간 끝!")+" · "+(swap.note||"같은 팀 두 명을 차례로 누르기")}
+function startSwap(){swap={sec:60,pick:null,note:""};clearInterval(tick);tick=setInterval(()=>{if(swap.sec>0)swap.sec--;const m=$("msg");if(m)m.textContent=swapText();if(!swap.sec)clearInterval(tick)},1000);board()}
+function tap(t,i){
+ if(!swap)return S.deal[t][i]?open(t,i,false):open(t,i,true);
+ const p=swap.pick;
+ if(!p){swap.pick={t,i};swap.note=S.names[t][i]+" ↔ ?"}
+ else if(p.t!==t){swap.pick={t,i};swap.note="같은 팀끼리만! "+S.names[t][i]+" ↔ ?"}
+ else if(p.i===i){swap.pick=null;swap.note=""}
+ else{const d=S.deal[t];[d[p.i],d[i]]=[d[i],d[p.i]];swap.note=S.names[t][p.i]+" ↔ "+S.names[t][i]+" 바꿨어요";swap.pick=null;save()}
+ board();
+}
+function open(t,i,fresh){
+ const owner=TEAMS[t]+" "+S.names[t][i],p=el("div",{class:"power",role:"dialog","aria-modal":"true"});
+ $("cover").replaceChildren(p);$("cover").hidden=false;
+ const face=k=>{const a=el("div",{class:"art"},icon("p-"+k));a.style.background=CARDS[k].color;return a};
+ const done=()=>{const k=S.deal[t][i],c=CARDS[k];p.className="power open";const ok=el("button",{onclick:close},"외웠어요");
+  p.replaceChildren(el("div",{class:"owner"},owner),face(k),el("div",{class:"title"},c.n),el("div",{class:"times"},c.t),el("div",{class:"what"},c.what),el("div",{class:"how"},c.how),ok);ok.focus()};
+ if(!fresh)return done();
+ S.deal[t][i]=draw(t);save(); // 돌아가는 중에 새로고침해도 뽑힌 카드는 그대로
+ p.classList.add("spin");const ks=Object.keys(CARDS);let n=0;
+ (function step(){if(n>=14)return done();const k=ks[n%ks.length];p.replaceChildren(el("div",{class:"owner"},owner),face(k),el("div",{class:"title"},"두구두구"));n++;spinT=setTimeout(step,45+n*9)})();
+}
+function tell(){
+ const list=t=>{const d=el("div",{},el("h3",{},TEAMS[t]));d.style.background=t==="shark"?"var(--shark)":"var(--whale)";let any=false;
+  for(const k of ["body","turtle"])S.names[t].forEach((n,i)=>{if(S.deal[t][i]===k){any=true;d.append(el("p",{},CARDS[k].n+" "+n))}});if(!any)d.append(el("p",{},"없음"));return d};
+ const ok=el("button",{onclick:close},"피구 시작");
+ $("cover").replaceChildren(el("div",{class:"power",role:"dialog","aria-modal":"true"},el("div",{class:"what"},"손들어 주세요!"),el("div",{class:"tell"},list("shark"),list("whale")),ok));$("cover").hidden=false;ok.focus();
+}
+function close(){clearTimeout(spinT);$("cover").hidden=true;$("cover").replaceChildren();render()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cover").hidden&&!document.querySelector(".spin"))close()});
+render();
+</script>
+</body>
+</html>
